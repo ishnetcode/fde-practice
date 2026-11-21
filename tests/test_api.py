@@ -3,10 +3,10 @@ from decimal import Decimal
 from typing import ClassVar
 
 import pytest
-from api import app, get_quote_store, get_rate_client
-from errors import RateServiceUnavailableError, UnsupportedCurrencyError
+from fde_practice.api import app, get_quote_store, get_rate_client
+from fde_practice.errors import RateServiceUnavailableError, UnsupportedCurrencyError
 from fastapi.testclient import TestClient
-from quote_store import QuoteStore
+from fde_practice.quote_store import QuoteStore
 
 VALID_PAYLOAD = {
     "policy_id": "P1",
