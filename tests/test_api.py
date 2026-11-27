@@ -3,9 +3,10 @@ from decimal import Decimal
 from typing import ClassVar
 
 import pytest
+from fastapi.testclient import TestClient
+
 from fde_practice.api import app, get_quote_store, get_rate_client
 from fde_practice.errors import RateServiceUnavailableError, UnsupportedCurrencyError
-from fastapi.testclient import TestClient
 from fde_practice.quote_store import QuoteStore
 
 VALID_PAYLOAD = {

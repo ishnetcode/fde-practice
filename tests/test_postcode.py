@@ -1,5 +1,7 @@
 import pytest
-from  fde_practice.postcode_normaliser import normalise_postcode
+
+from fde_practice.postcode_normaliser import normalise_postcode
+
 
 @pytest.mark.parametrize(
     ("raw", "expected"),

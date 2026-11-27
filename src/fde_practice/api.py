@@ -3,10 +3,11 @@ import time
 from decimal import Decimal
 from typing import Annotated
 
-from fde_practice.errors import AppError
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+
+from fde_practice.errors import AppError
 from fde_practice.quote_request import QuoteRequestDto
 from fde_practice.quote_response import QuoteResponseDto
 from fde_practice.quote_store import QuoteStore
