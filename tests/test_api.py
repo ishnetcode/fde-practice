@@ -121,7 +121,10 @@ class FakeRateClientWithDelays:
     # A fake where each currency takes a different amount of time, so the calls
     # deliberately finish in a different order from how they started.
 
-    RATES: ClassVar[dict[str, Decimal]] = {"EUR": Decimal("1.10"), "USD": Decimal("1.30")}
+    RATES: ClassVar[dict[str, Decimal]] = {
+        "EUR": Decimal("1.10"),
+        "USD": Decimal("1.30"),
+    }
     DELAYS: ClassVar[dict[str, float]] = {"EUR": 0.2, "USD": 0.0}
     # ClassVar: "deliberately shared by the whole class", the equivalent of
     # `static readonly` in intent. ruff accepts it as intentional.

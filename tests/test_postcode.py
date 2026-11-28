@@ -6,7 +6,6 @@ from fde_practice.postcode_normaliser import normalise_postcode
 @pytest.mark.parametrize(
     ("raw", "expected"),
     # The parameter names, in order, like the method parameters of a [Theory].
-
     [
         ("nr1 3ab", "NR1 3AB"),
         ("  SW1A1AA ", "SW1A 1AA"),
@@ -23,12 +22,11 @@ from fde_practice.postcode_normaliser import normalise_postcode
     ],
     # The data rows. Each tuple is one [InlineData("nr1 3ab", "NR1 3AB")].
 )
-
 def test_normalise_postcode(raw: str, expected: str | None):
     # pytest calls this once per row, passing each tuple's values as raw and expected.
     assert normalise_postcode(raw) == expected
-    
-    
+
+
 @pytest.mark.parametrize(
     ("raw", "expected"),
     [

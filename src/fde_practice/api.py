@@ -24,6 +24,7 @@ def get_rate_client() -> RateClient:
 def get_quote_store() -> QuoteStore:
     return quote_store
 
+
 StoreDep = Annotated[QuoteStore, Depends(get_quote_store)]
 RatesDep = Annotated[RateClient, Depends(get_rate_client)]
 
@@ -83,14 +84,12 @@ def get_quote(quote_id: int, store: StoreDep):
 
 
 @app.get("/quotes", response_model=list[QuoteResponseDto])
-def get_stored_quotes(store:  StoreDep):
+def get_stored_quotes(store: StoreDep):
     return [to_response(quote_id, quote) for quote_id, quote in store.list_all()]
 
+
 @app.post("/quotes", status_code=201, response_model=QuoteResponseDto)
-def create_quote(
-    request: QuoteRequestDto, 
-    store: StoreDep
-):
+def create_quote(request: QuoteRequestDto, store: StoreDep):
     quote_id = store.add(request)
     return to_response(quote_id, request)
 

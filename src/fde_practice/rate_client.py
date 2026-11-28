@@ -56,7 +56,7 @@ class RateClient:
             raise translate_http_error(e, to_currency) from e
             # One catch for every httpx failure. The translator picks the right
             # domain exception, we raise it, and `from e` keeps the original as the cause.)
-            
+
         rate = response.json()["rates"].get(to_currency)
         # Read the rate from the JSON. .get returns None instead of raising KeyError
         # if the service left this currency out.
