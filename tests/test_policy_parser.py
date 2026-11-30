@@ -1,8 +1,9 @@
 from datetime import date
 from decimal import Decimal
 
-from fde_practice.policy_parser import parse_policy_lines
 import pytest
+
+from fde_practice.policy_parser import parse_policy_lines
 
 
 def test_valid_lines_become_records_and_bad_lines_become_errors():
