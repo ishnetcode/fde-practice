@@ -1,0 +1,38 @@
+services:
+  db:
+    # One service called "db". The name is also its hostname inside Docker's network.
+
+    image: postgres:17
+    # The official Postgres image, pinned to a major version. Never use :latest
+    # in a project: an upgrade could arrive without you choosing it.
+
+    environment:
+      POSTGRES_USER: policies
+      POSTGRES_PASSWORD: policies
+      POSTGRES_DB: policies
+      # The image reads these on first start: create this user, password and database.
+      # A plaintext password is fine for LOCAL development only. Real
+      # deployments use secrets (AWS Secrets Manager, Kubernetes secrets).
+
+    ports:
+      - "5433:5432"
+      # "host:container": your machine's port 5432 forwards to Postgres in the container.
+      # If you already have Postgres installed locally, use "5433:5432" and port
+      # 5433 in the URL below.
+
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Store the database files in a named volume, so data survives
+      # `docker compose down` and container restarts.
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U policies"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      # Docker runs this every 5 seconds to check that Postgres is ready to accept
+      # connections. Part 4 uses it, so the app waits for the database before starting.
+
+volumes:
+  pgdata:
+  # Declares the named volume used above.
